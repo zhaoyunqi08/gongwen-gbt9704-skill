@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import UniformTypeIdentifiers
 
 @main
 struct GongwenOfficeApp: App {
@@ -76,7 +77,7 @@ struct ContentView: View {
                     }
                     .labelsHidden()
                     .frame(width: 190)
-                    .onChange(of: selectedType) { _, newValue in
+                    .onChange(of: selectedType) { newValue in
                         bodyText = newValue.prompt
                     }
                 }
@@ -193,7 +194,9 @@ struct ContentView: View {
                                                     "--profile", formatValue], currentDirectory: root)
                 await MainActor.run {
                     isWorking = false
-                    status = "生成完成，校验器已运行。请再用 Word/WPS 检查分页和字体。"
+                    let lines = (generated + "\n" + verified).components(separatedBy: .newlines)
+                    let summary = lines.first(where: { $0.contains("Verification passed") }) ?? "生成与自动校验已完成"
+                    status = summary + "；请再用 Word/WPS 检查分页和字体。"
                     lastOutput = outputURL.path
                     NSWorkspace.shared.activateFileViewerSelecting([outputURL])
                 }

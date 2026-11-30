@@ -166,3 +166,16 @@ bash tests/visual-audit.sh /tmp/gongwen-visual-audit
 ## 许可
 
 MIT。标准文本及机关模板应按各自权利和管理规则取得与使用。
+
+## Mac 桌面版（预览版）
+
+仓库新增本地 SwiftUI 桌面入口，面向机关事业单位日常材料编辑与 DOCX 输出。支持通知、请示、报告、会议纪要、工作总结、实施方案等材料类型；在本机调用原有 Node.js 生成器和校验器，不改动排版核心。
+
+构建说明见 [macOS-app/README.md](macOS-app/README.md)。macOS 13+ 且安装 Xcode Command Line Tools、Node.js 后，在仓库根目录执行：
+
+```bash
+bash macOS-app/build-app.sh
+open macOS-app/build/GongwenOffice.app
+```
+
+当前为预览版：输出 DOCX 并运行自动版式校验；不联网、不上传材料、不自动发送或套用红头。PDF 导出、AI 服务接入、单位模板库和正式发文审批流程尚未实现。生成后仍需在 Word/WPS 中人工复核。

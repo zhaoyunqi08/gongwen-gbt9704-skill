@@ -229,20 +229,17 @@ struct ContentView: View {
             "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
         ]) { _, new in new }
 
-        let stdout = Pipe()
-        let stderr = Pipe()
-        process.standardOutput = stdout
-        process.standardError = stderr
+        let output = Pipe()
+        process.standardOutput = output
+        process.standardError = output
         try process.run()
-        let outData = stdout.fileHandleForReading.readDataToEndOfFile()
-        let errData = stderr.fileHandleForReading.readDataToEndOfFile()
+        let data = output.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
-        let out = String(data: outData, encoding: .utf8) ?? ""
-        let err = String(data: errData, encoding: .utf8) ?? ""
+        let log = String(data: data, encoding: .utf8) ?? ""
         guard process.terminationStatus == 0 else {
             throw NSError(domain: "GongwenOffice", code: Int(process.terminationStatus),
-                          userInfo: [NSLocalizedDescriptionKey: (err.isEmpty ? out : err).trimmingCharacters(in: .whitespacesAndNewlines)])
+                          userInfo: [NSLocalizedDescriptionKey: log.trimmingCharacters(in: .whitespacesAndNewlines)])
         }
-        return [out, err].filter { !$0.isEmpty }.joined(separator: "\n")
+        return log
     }
 }

@@ -1,0 +1,24 @@
+# 示例配置。请用经确认的信息替换；不要把真实敏感信息提交到公共仓库。
+organization:
+  full_name: "【本单位规范全称】"
+  short_name: "【简称】"
+  aliases: []
+  parent_units: []
+  subordinate_units: []
+departments: []
+leaders: []
+writing_preferences:
+  tone: "庄重、准确、简洁、平实"
+  date_format: "YYYY年M月D日"
+  default_layout: "ordinary"
+  human_confirmation_required:
+    - "正式发文与红头模式"
+    - "发文字号"
+    - "政策依据及有效性"
+    - "金额、统计数据和绩效结论"
+    - "人事、资金、项目审批事项"
+security:
+  default_processing: "local_or_authorized_environment"
+  upload_to_public_ai: false
+  auto_send_or_publish: false
+  auto_stamp: false

@@ -69,3 +69,9 @@ bash tests/visual-audit.sh /tmp/gongwen-visual-audit
 
 - 版式检查通过后，可写“已按 GB/T 9704-2012 的相关版式参数生成”。
 - 使用者可按实际用途决定是否采用 `formal-checklist.md` 逐项复核。
+
+## 机关事业单位日常办公扩展
+
+本仓库另提供业务工作流扩展，见 `office-assistant/README.md` 与 `office-assistant/OFFICE-SKILL.md`。该扩展覆盖通知、请示、报告、会议纪要、工作总结、实施方案和通用审核。它负责材料理解、起草与审核；本文件原有生成器和校验器继续负责 DOCX 排版与版式验证。
+
+使用时先按 `office-assistant/OFFICE-SKILL.md` 完成内容工作流，再按本文件的命令生成 DOCX。默认普通材料使用 `ordinary`；正式发文必须由用户明确确认后才使用 `formal`，并再次确认预印红头纸套打或完整电子红头。不得将涉密或未获授权的内部材料上传至公共模型或仓库。

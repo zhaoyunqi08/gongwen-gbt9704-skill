@@ -211,7 +211,7 @@ struct ContentView: View {
         }
     }
 
-    private static func findNode() throws -> URL {
+    nonisolated private static func findNode() throws -> URL {
         let candidates = ["/opt/homebrew/bin/node", "/usr/local/bin/node", "/usr/bin/node"]
         if let found = candidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) }) {
             return URL(fileURLWithPath: found)
@@ -220,7 +220,7 @@ struct ContentView: View {
                       userInfo: [NSLocalizedDescriptionKey: "没有找到 Node.js。请先安装 Node.js，再重新打开本软件。"])
     }
 
-    private static func run(_ executable: URL, _ arguments: [String], currentDirectory: URL) throws -> String {
+    nonisolated private static func run(_ executable: URL, _ arguments: [String], currentDirectory: URL) throws -> String {
         let process = Process()
         process.executableURL = executable
         process.arguments = arguments
